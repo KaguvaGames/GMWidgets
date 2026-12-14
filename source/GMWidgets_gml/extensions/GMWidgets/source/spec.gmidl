@@ -1,0 +1,88 @@
+[gml_api]
+module GMWidgets;
+
+// GMWidgets: home screen widgets (Android, iOS) and iOS Live Activities / Dynamic Island, controlled from GML.
+//
+// The public API is the hand-written script scripts/GMWidgets_widgets (widgets_update, widgets_live_start, ...): it
+// resolves the templates (GML structs) into a flat "scene" of rectangles, texts, images, bars and tap areas, and the
+// same scene is drawn by the in-game preview, by Android (GMWidgetsRenderer.java) and by iOS (GMWidgetsView.swift).
+//
+// The widgets_native_* functions below only move scenes to the system. They exist on Android and iOS only; the
+// public API never calls them anywhere else, so desktop and HTML5 need no library at all.
+// JSON strings are used on purpose: the scene is stored as it is, for the widget process to read later.
+
+[global, bind = typed_gml]
+enum WidgetsError : int32
+{
+    Ok = 0,
+    NotSupported = -1,        // this platform or OS version can't do it: see widgets_is_supported
+    InvalidArgument = -2,     // a wrong template, kind, family, image or time; widgets_get_last_error says which
+    NotFound = -3,            // unknown template, kind, image or Live Activity
+    StorageUnavailable = -4,  // iOS: the app group is missing from the signed app (see docs/IOS_SETUP.md)
+    TooLarge = -5,            // the scene is larger than the system accepts
+    NotAllowed = -6,          // the player turned Live Activities off, or the launcher doesn't accept widget requests
+    IoError = -7,             // a file could not be written
+    Failed = -8               // the system refused; the message has the details
+}
+
+// widgets_is_supported(feature)
+[global, bind = typed_gml]
+enum WidgetsFeature : int32
+{
+    HomeScreen = 0,         // widgets_update shows a widget on the home screen
+    LockScreen = 1,         // the lock_rect, lock_circle and lock_inline sizes
+    BackgroundButtons = 2,  // buttons that work without opening the game
+    RequestAdd = 3,         // widgets_request_add
+    LiveActivity = 4,       // widgets_live_* (and the player allows them)
+    DynamicIsland = 5       // this phone has a Dynamic Island
+}
+
+// WidgetsLiveEvent.state, widgets_live_list()
+[global, bind = typed_gml]
+enum WidgetsLiveState : int32
+{
+    Active = 0,
+    Stale = 1,      // its stale_at time passed without an update
+    Ended = 2,      // ended, may still be on the lock screen
+    Dismissed = 3   // gone from the screen
+}
+
+[global]
+function widgets_native_info(): string;
+
+[global]
+function widgets_native_last_error(): string;
+
+[global]
+function widgets_native_publish(kind: string, json: string): int32;
+
+[global]
+function widgets_native_clear(kind: string): int32;
+
+// path = "" removes the image
+[global]
+function widgets_native_image(name: string, path: string): int32;
+
+[global]
+function widgets_native_installed(callback: func): int32;
+
+[global]
+function widgets_native_request_add(kind: string, callback: func): int32;
+
+[global]
+function widgets_native_listen(callback: func): int32;
+
+[global]
+function widgets_native_live_start(json: string): string;
+
+[global]
+function widgets_native_live_update(id: string, json: string, callback: func): int32;
+
+[global]
+function widgets_native_live_end(id: string, json: string, callback: func): int32;
+
+[global]
+function widgets_native_live_list(): string;
+
+[global]
+function widgets_native_live_listen(callback: func): int32;

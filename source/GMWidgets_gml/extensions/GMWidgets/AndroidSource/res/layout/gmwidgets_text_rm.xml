@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- made by tools/gen_project.py -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/gmw_box"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:id="@+id/gmw_view" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="right|center_vertical" android:includeFontPadding="false" android:ellipsize="end" />
+</FrameLayout>

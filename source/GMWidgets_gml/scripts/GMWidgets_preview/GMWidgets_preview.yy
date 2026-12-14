@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMWidgets_preview",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMWidgets_preview",
+  "parent":{"name":"GMWidgets","path":"folders/GMWidgets.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
