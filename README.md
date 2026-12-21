@@ -74,3 +74,8 @@ Version 1.0.0, tested on 2026-12-12 with GameMaker 2024.14.4. Autotest also pass
 
 Not tested: a real Android phone; TestFlight; the lock screen widget sizes on iOS; Android versions before 15; Linux (it
 uses the same preview code as the other desktops).
+
+## Support
+
+GMWidgets is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
