@@ -71,8 +71,9 @@ Version 1.0.0, tested on 2026-12-12 with GameMaker 2024.14.4. Autotest also pass
 | Android 15 emulator | 154 passed | on the real home screen: adding a widget from the game, the scheduled look with the game closed, resizing, a background button, a tap that opens the game, an own XML layout |
 | iOS 27 simulator | 161 passed | on the real home screen: small and medium widgets, the scheduled look, a background button with the game closed, a tap that opens the game, an own SwiftUI view; Live Activity on the lock screen and in the Dynamic Island (compact, expanded) |
 | iPhone 13, iOS 27.2.1 | 161 passed | signed with the app group; Live Activity started, updated and ended. The pet widget shows on its home screen (seen by a person) |
+| Pixel 9 | 154 passed | by a person on 2026-12-23: adding the widget from the game, the scheduled look with the game closed, widening it, the Feed button without opening the game (also after Android had stopped the game), Play and the picture opening the game |
 
-Not tested: a real Android phone; TestFlight; the lock screen widget sizes on iOS; Android versions before 15; Linux (it
+Not tested: TestFlight; the lock screen widget sizes on iOS; older Android versions; Linux (it
 uses the same preview code as the other desktops).
 
 ## Support

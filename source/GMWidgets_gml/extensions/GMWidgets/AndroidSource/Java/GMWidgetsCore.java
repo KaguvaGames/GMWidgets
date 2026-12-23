@@ -244,6 +244,16 @@ final class GMWidgetsCore {
 
     // ---- drawing on the home screen --------------------------------------------------------------------------------------------
 
+    /** The texts a kind shows now, for the log: what is on the home screen can be checked without a picture */
+    private static String texts(JSONObject fam) {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        for (Iterator<String> k = fam.keys(); k.hasNext(); ) {
+            JSONArray els = fam.optJSONObject(k.next()).optJSONArray("els");
+            for (int i = 0; els != null && i < els.length(); i++) if (els.optJSONObject(i).optString("t").equals("txt")) out.add(els.optJSONObject(i).optString("s"));
+        }
+        return out.toString();
+    }
+
     static void refreshLater(Context c, String kind) { WORK.execute(() -> refresh(c, kind)); }
 
     /** Draws every copy of a kind. On the WORK thread. */
@@ -264,6 +274,7 @@ final class GMWidgetsCore {
             }
             double now = System.currentTimeMillis() / 1000.0;
             JSONObject fam = scene == null ? null : familiesNow(c, kind, scene, now);
+            Log.i(TAG, "home screen: " + kind + ", " + ids.length + " on it" + (fam == null ? ", nothing published" : ", texts " + texts(fam)));
             setAlarm(c, kind, fam == null ? 0 : nextChange(c, kind, scene, fam, now));
             preview(c, kind, scene);
         } catch (RuntimeException e) { Log.e(TAG, "refresh " + kind, e); }

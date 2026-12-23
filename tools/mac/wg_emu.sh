@@ -44,7 +44,7 @@ shot app_after_pin; $A shell input keyevent HOME; sleep 4; shot home
 $A shell dumpsys appwidget > "$OUT/appwidget.txt"; grep -c "$P" "$OUT/appwidget.txt"
 $A shell dumpsys alarm | grep -B2 -A6 "gmwidgets.ALARM" | head -24
 
-echo "== the schedule, without the game (the look changes 150 s after the autotest)"
+echo "== the schedule, without the game (the look changes 60 s after the game was left, Android may be up to 10 min late)"
 $A shell am kill $P; $A shell pidof $P || echo "the game is closed"
 for i in $(seq 1 50); do [ -n "$(find_ui "Scheduled look")" ] && { echo "the scheduled look is on the home screen after $((i * 15)) s at most"; break; }; sleep 12; done
 shot home_scheduled

@@ -1,4 +1,4 @@
-param([string]$Out = "D:\gmwidgets_build\android", [string]$Config = "Default")
+param([string]$Out = "$env:TEMP\GMWidgets\android", [string]$Config = "Default")
 # Builds the GMWidgets demo APK on this laptop, from a COPY of the project (never the repo folder).
 #   powershell -ExecutionPolicy Bypass -File tools\windows\wg_android.ps1
 # Output: <Out>\gmwidgets-demo-debugkey-<yyyyMMdd-HHmm>-<commit>.apk, a release build signed with Android's

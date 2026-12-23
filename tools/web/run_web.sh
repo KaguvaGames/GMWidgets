@@ -2,7 +2,7 @@
 # HTML5 build of the demo (Autotest config, from a copy), the name table check, and the autotest in a headless browser:
 #     bash tools/web/run_web.sh [--no-build]
 set -u
-cd "$(dirname "$0")/../.."; ROOT=$(pwd -W 2>/dev/null || pwd); W=D:/gmwidgets_build/web
+cd "$(dirname "$0")/../.."; ROOT=$(pwd -W 2>/dev/null || pwd); W=${WG_WEB_WORK:-${TEMP:-/tmp}/GMWidgets/web}
 [ "${1:-}" = --no-build ] || powershell -NoProfile -ExecutionPolicy Bypass -File tools/web/build_html5.ps1 -Project "$ROOT/source/GMWidgets_gml/GMWidgets.yyp" -Out "$W" -Config Autotest
 [ -f "$W/out/game.zip" ] || { grep -iE "error" "$W/build.log" | head; exit 1; }
 rm -rf "$W/site"; mkdir -p "$W/site"; unzip -q "$W/out/game.zip" -d "$W/site"

@@ -44,7 +44,7 @@ function wg_pet_look(_energy, _hours_ahead = 0) {
 function wg_pet_publish() {
 	var _now = widgets_time(), _energy = wg_pet_energy(_now), _later = [];
 	for (var _h = 1; _h <= 12; _h++) array_push(_later, { at: _now + _h * 3600, data: wg_pet_look(wg_pet_energy(_now + _h * 3600), _h) });
-	if (global.wg_test_soon) array_push(_later, { at: _now + 150, data: { line: "Scheduled look" } });   // the device tests wait for this one
+	if (global.wg_test_soon) array_push(_later, { at: _now + 60, data: { line: "Scheduled look" } });   // the device tests wait for this one: a minute after the player leaves the game
 	var _fed = wg_pet_look(min(100, _energy + 30));
 	_fed.mood = "excited";
 	_fed.line = "Yum! Thank you!";
@@ -105,7 +105,19 @@ function wg_toast(_text) {
 	global.wg_toast_time = current_time;
 	show_debug_message("demo: " + _text);
 }
+/// Autotest builds on a phone: says the autotest's result again. A phone's log is shared by every app and soon overwritten, so a
+/// test run that ends long after the autotest still finds the result next to the taps.
+function wg_report() {
+	if (os_get_config() != "Autotest" || !file_exists("gmwidgets_autotest_log.txt")) return;
+	var _f = file_text_open_read("gmwidgets_autotest_log.txt");
+	for (var _n = 0; _n < 2000 && !file_text_eof(_f); _n++) {
+		var _l = file_text_readln(_f);
+		if (string_pos("passed ", _l) == 1 || string_pos("FAIL", _l) == 1) show_debug_message("GMWG again " + string_trim(_l));
+	}
+	file_text_close(_f);
+}
 function wg_on_tap(_tap) {
+	wg_report();
 	show_debug_message("GMWG tap " + json_stringify(_tap));
 	if (os_get_config() == "Autotest") {
 		var _f = file_text_open_append("gmwidgets_autotest_taps.txt");
