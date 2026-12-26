@@ -27,6 +27,19 @@ widgets_update("pet", "pet", { line: "I feel great!", energy: 70 }, {
 - **iOS without hand work in Xcode:** the build adds the widget program, the app group and their settings by itself.
 - **Custom views:** your own Android layout or SwiftUI view, when a template isn't enough.
 
+## When to use it
+
+**A good choice for:**
+
+- Games with something to look at between visits: a pet, energy, or a timer on the phone's home screen.
+- Matches or timers shown on the iPhone's lock screen and Dynamic Island as a Live Activity.
+
+**Better with something else:**
+
+- Only a reminder to come back: a normal phone notification is simpler, and the player has no widget to add.
+- News that changes on your server while the game is closed: updates sent by a server are described but not built in.
+- Computer and web games: only a preview works there. For a small game window on the desktop, use GMWindow.
+
 ## What works where
 
 | | Android 5+ | iOS 16.2+ | Windows, macOS, Linux, HTML5 |
