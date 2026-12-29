@@ -68,7 +68,7 @@ Live Activities updated by a server (push) are described in [docs/LIVE_PUSH.md](
 | [docs/CUSTOM.md](docs/CUSTOM.md) | your own native views |
 | [docs/TESTING.md](docs/TESTING.md) | the autotest and the build scripts |
 
-GMWidgets: free to use, also in games you sell. Your game's credits must say "Uses GMWidgets by Kaguva Games". See [LICENSE](LICENSE).
+GMWidgets: free to use, also in games you sell. Your game's credits must say "Uses GMWidgets by Kaguva". See [LICENSE](LICENSE).
 
 The demo has a virtual pet for the home screen, a match timer as a Live Activity, and a page with all sizes and the schedule.
 
@@ -91,5 +91,5 @@ uses the same preview code as the other desktops).
 
 ## Support
 
-GMWidgets is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMWidgets is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
